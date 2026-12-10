@@ -35,7 +35,7 @@ let isSigningIn = false;
 // Pre-warm GAPI iframes if available to prevent loadJS internal-error
 export const prewarmGoogleApi = async (): Promise<void> => {
   return new Promise((resolve) => {
-    if (typeof window === 'undefined') return resolve();
+    if (typeof window === 'undefined' || !navigator.onLine) return resolve();
     const gapi = (window as any).gapi;
     if (gapi?.iframes?.Iframe) {
       resolve();
@@ -119,13 +119,14 @@ export const logOut = async () => {
   cachedAccessToken = null;
 };
 
-// Validate connection to Firestore
+// Validate connection to Firestore only when online
 export async function testFirestoreConnection() {
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+      console.info('Running in offline local mode.');
     }
   }
 }

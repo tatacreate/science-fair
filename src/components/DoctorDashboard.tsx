@@ -15,6 +15,7 @@ import { ExplainableAssessmentCardList } from './ExplainableAssessmentCard';
 import { MissionHealthTimeline } from './MissionHealthTimeline';
 import { NasaDataEvidenceCenter } from './NasaDataEvidenceCenter';
 import { runCorrelationEngine } from '../utils/correlationEngine';
+import { PWAInstallButton, OfflineIndicator } from './PWAInstallBanner';
 import { CabinEnvironment, DailyCheckin, SimulationScenario, TelemetryState } from '../types/heliomed';
 import {
   Stethoscope,
@@ -490,6 +491,8 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
                 ))}
               </select>
             </div>
+
+            <PWAInstallButton />
 
             {/* Create Google Form Button (Doctor Platform ONLY) */}
             <button
@@ -1639,6 +1642,7 @@ export const DoctorDashboard: React.FC<DoctorDashboardProps> = ({
         evaMode={evaMode}
         onToggleEvaMode={setEvaMode}
       />
+      <OfflineIndicator />
     </div>
   );
 };

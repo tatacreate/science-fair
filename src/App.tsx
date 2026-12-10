@@ -36,6 +36,7 @@ import {
   PrewrittenAstronautResponse,
 } from './data/prewrittenResponses';
 import { SignInIntroPage } from './components/SignInIntroPage';
+import { PWAInstallButton, OfflineIndicator } from './components/PWAInstallBanner';
 import { DoctorDashboard } from './components/DoctorDashboard';
 import { RadiationMonitorModule } from './components/RadiationMonitorModule';
 import { SpaceExamWorkbench } from './components/SpaceExamWorkbench';
@@ -846,6 +847,8 @@ export default function App() {
               <span>{gamification.xp} XP</span>
             </button>
 
+            <PWAInstallButton />
+
             <button
               type="button"
               onClick={() => setIsCheckinModalOpen(true)}
@@ -1481,6 +1484,7 @@ export default function App() {
           </button>
         </div>
       )}
+      <OfflineIndicator />
     </div>
   );
 }

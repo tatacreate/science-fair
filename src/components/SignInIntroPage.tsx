@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { HelioMedEmblem } from './OrbitautsEmblem';
 import { Biometric3DViewer } from './Biometric3DViewer';
 import { NasaReferenceModal } from './NasaReferenceModal';
+import { PWAInstallButton, OfflineIndicator } from './PWAInstallBanner';
 import { INITIAL_MISSIONS, INITIAL_CREW } from '../data/missions';
 import {
   HABITAT_ENVIRONMENTS,
@@ -103,14 +104,17 @@ export const SignInIntroPage: React.FC<SignInIntroPageProps> = ({
               </a>
             </nav>
 
-            <button
-              type="button"
-              onClick={() => onSetAppState('role-select')}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 shadow-[0_0_16px_rgba(34,211,238,0.4)]"
-            >
-              <span>Enter Station</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-2.5 shrink-0">
+              <PWAInstallButton />
+              <button
+                type="button"
+                onClick={() => onSetAppState('role-select')}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 shadow-[0_0_16px_rgba(34,211,238,0.4)]"
+              >
+                <span>Enter Station</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </header>
 
@@ -231,6 +235,7 @@ export const SignInIntroPage: React.FC<SignInIntroPageProps> = ({
           isOpen={isNasaRefOpen}
           onClose={() => setIsNasaRefOpen(false)}
         />
+        <OfflineIndicator />
       </div>
     );
   }
@@ -239,7 +244,7 @@ export const SignInIntroPage: React.FC<SignInIntroPageProps> = ({
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-cyan-400 selection:text-slate-950">
       <header className="border-b border-slate-800 bg-slate-900/95 px-6 py-3.5 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <HelioMedEmblem size="sm" showSubtitle={false} />
             <span className="text-base font-extrabold tracking-wider text-amber-400 uppercase whitespace-nowrap">
@@ -247,13 +252,16 @@ export const SignInIntroPage: React.FC<SignInIntroPageProps> = ({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onSetAppState('landing')}
-            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs transition cursor-pointer whitespace-nowrap"
-          >
-            &larr; Back Home
-          </button>
+          <div className="flex items-center gap-2.5">
+            <PWAInstallButton />
+            <button
+              type="button"
+              onClick={() => onSetAppState('landing')}
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs transition cursor-pointer whitespace-nowrap"
+            >
+              &larr; Back Home
+            </button>
+          </div>
         </div>
       </header>
 
@@ -616,6 +624,7 @@ export const SignInIntroPage: React.FC<SignInIntroPageProps> = ({
         isOpen={isNasaRefOpen}
         onClose={() => setIsNasaRefOpen(false)}
       />
+      <OfflineIndicator />
     </div>
   );
 };
